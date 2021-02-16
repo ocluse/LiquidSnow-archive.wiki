@@ -37,3 +37,6 @@ This allows you to combine two or three file/directory paths. Although `System.I
 
 # 2. Models
 Core provides three classes under the Models. These are `ObservableQueue<T>`, `ObservableStack<T>`, and `UniversalMessage`. Like the `ObservableCollection<T>` both the stack and the queue implement `INotifyCollectionChanged` which make them very useful especially in binding based scenarios.  The UniversalMessage is a model that allows you to model universal messages that you can transport accross apps that rely on Core in some fashion. Consider an example where you have a client application X and another Y, both of them doing drastically different things. Fortunately, however, they both use `Thismaker.Core`. Therefore, to facilitate communcication between them, you could use the UniveralMessage class as it will be understood by both programs. Note that this does not provide the message transport, to do that, you could perhaps look at `Thismaker.Mercury`
+
+# 3. Extensions
+Extensions is really where Core shines. It provides an array of useful extension methods touching a various bases that it's inevitable to find one that will be useful. Core Extensions are covered in detail in [Core Extensions](https://github.com/thismaker/LiquidSnow/wiki/Core-Extensions)
