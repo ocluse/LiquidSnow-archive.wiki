@@ -31,5 +31,5 @@ using (FileStream fs = File.OpenRead("data.txt"))
   string characters = bufffer.GetString<ASCIIEncoding>();
 }
 ```
-See [`GetBytes<T>`](#getbytes<t>) for supported encodings
+See [`GetBytes<T>`](#getbytest) for supported encodings
 
