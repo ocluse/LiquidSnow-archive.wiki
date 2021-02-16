@@ -4,7 +4,7 @@ Core provides a set of fundamental classes and utilities that you might useful. 
 3. Extensions
 4. Other
 
-# Utilities
+# 1. Utilities
 These are classes that provide some additional functionality that is not normally found in .NET. There are currently three utilities that are provided, these are the `DateTimeUtility`, the `EnumUtility`, and the `IOUtility`. Each of them is discussed below:
 
 ## DateTimeUtility
@@ -32,3 +32,8 @@ class Program
 
 enum Fruits{Banana, Mango, Apple, Orange, Coconut}
 ```
+## IOUtility
+This allows you to combine two or three file/directory paths. Although `System.IO.Path.Combine()` already does this, there are certain scenarios where this utility become useful. Take for example where the user wishes to combine two paths: `C:\Thismaker\` and `\LiquidSnow\Hafser.exe`. Using `System.IO.Path.Combine(string, string)` provides an interesting result, it returns the latter path as is without any modification. This is because Microsoft argues that the path, since it starts with the `\` is an absolute path, and as such the former path is ignored. However in most situations, you will find yourself just merely needing to combine the path to `C:\Thismaker\LiquidSnow\Hafser.exe` and that is where the `IOUtility.CombinePath(string, string)` method really shines. Note that IOUtility is not meant to replace the predefined version, it is meant to substitute in scenarios where the predefined method is limited.
+
+# 2. Models
+Core provides three classes under the Models. These are `ObservableQueue<T>`, `ObservableStack<T>`, and `UniversalMessage`. Like the `ObservableCollection<T>` both the stack and the queue implement `INotifyCollectionChanged` which make them very useful especially in binding based scenarios.  The UniversalMessage is a model that allows you to model universal messages that you can transport accross apps that rely on Core in some fashion. Consider an example where you have a client application X and another Y, both of them doing drastically different things. Fortunately, however, they both use `Thismaker.Core`. Therefore, to facilitate communcication between them, you could use the UniveralMessage class as it will be understood by both programs. Note that this does not provide the message transport, to do that, you could perhaps look at `Thismaker.Mercury`
