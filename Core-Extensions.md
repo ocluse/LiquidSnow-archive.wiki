@@ -33,3 +33,31 @@ using (FileStream fs = File.OpenRead("data.txt"))
 ```
 See [`GetBytes<T>`](#getbytest) for supported encodings
 
+### `GetPropValue<T>(string name)`
+This extension allows you to obtain the property of an object by name. The use case scenarios of this is wide. Consider the example below:
+```cs
+public class Human:IAnimal
+{
+  public object Live() 
+  {
+   //we do some work and return a result
+  }
+}
+```
+In the example above, the class `Human` inherits from `IAnimal` which requires inheritors to declare the function `Live` with a return type `object` that is unique for each inheritor. Supposing you were aware that `Human.Live()` returns a type `Lifetime` that has a property `Quality` in it, normally you'd approach it like this:
+```cs
+Human human=new Human();
+Lifetime life=(Lifetime)human.Live();//First you cast the result.
+var quality = life.Quality; //Then you access your result.
+```
+While this might be appropriate in some situations, in some situations you can essentially do this to quickly get the same thing:
+```cs
+var quality = human.Live().GetPropValue<LifeQuality>("Quality");
+```
+You pass the type you want the property in, in this case `LifeQuality`, and the name of property, in this case "Quality"
+
+This function has the overload `GetPropValue(string name)` that returns type `object` in case you are unsure of the type of property, but are sure of the name, which is a bit unlikely.
+
+### `SubArray<T>(int startIndex, int length)`
+
+Similar to `string.Substring(int startIndex, int length)` this function allows you to get the sub-array from a bigger array. The start index is the index of the original array where the new array should start, and the length is the number of items from the start index that should be included in the resultant array from the original array.
